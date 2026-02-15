@@ -1,0 +1,13 @@
+{
+  "name": "openclaw-hello-world",
+  "version": "1.0.0",
+  "description": "Hello World website deployed with GitHub + Vercel integration for OpenClaw",
+  "main": "index.html",
+  "scripts": {
+    "build": "echo 'Static site ready'",
+    "start": "echo 'Serving static site'"
+  },
+  "keywords": ["openclaw", "hello-world", "vercel", "deployment"],
+  "author": "OpenClaw",
+  "license": "MIT"
+}
