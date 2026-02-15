@@ -1,0 +1,9 @@
+name: openclaw-hello-world
+version: 2
+theme: jekyll-theme-minimal
+title: OpenClaw Hello World
+description: AI-powered agricultural operations platform demonstration
+show_downloads: True
+plugins:
+  - jekyll-feed
+  - jekekyll-sitemap
