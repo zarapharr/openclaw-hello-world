@@ -1,0 +1,68 @@
+# BodyPulse Health Tech Morning Brief Configuration
+# Primary focus: Health technology business management
+# Secondary: Cedar Ridge Farm & Cedar Ridge Sourdough operations
+
+{
+    "company_name": "BodyPulse Health Technologies",
+    "business_type": "health_tech_medical_devices",
+    "primary_markets": ["consumer_health", "clinical_diagnostics", "remote_monitoring"],
+    "fda_api_key": "demo_key",
+    "market_data_key": "demo_key",
+    "clinical_trials_key": "demo_key",
+    "email": {
+        "smtp_server": "smtp.gmail.com",
+        "smtp_port": 587,
+        "sender": "brief@bodypulse.com",
+        "recipients": ["manager@bodypulse.com", "operations@bodypulse.com"],
+        "password": ""
+    },
+    "device_categories": [
+        "wearable_health_monitors",
+        "diagnostic_equipment", 
+        "remote_patient_monitoring",
+        "digital_therapeutics",
+        "healthcare_software"
+    ],
+    "alert_thresholds": {
+        "fda_update_alert": 1,
+        "competitor_news_alert": 2,
+        "market_change_alert": 3.0,
+        "regulatory_deadline_alert": 30,
+        "clinical_trial_alert": 7
+    },
+    "brief_schedule": {
+        "send_time": "06:30",
+        "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+        "include_weekend": false
+    },
+    "secondary_businesses": {
+        "cedar_ridge_farm": true,
+        "cedar_ridge_sourdough": true
+    },
+    "data_sources": {
+        "fda_api": {
+            "base_url": "https://api.fda.gov",
+            "device_endpoint": "/device/enforcement.json",
+            "recall_endpoint": "/device/recall.json",
+            "guidance_endpoint": "/device/510k.json"
+        },
+        "market_data": {
+            "health_tech_reports": true,
+            "competitor_tracking": true,
+            "funding_databases": true
+        },
+        "news_sources": [
+            "MedTech Dive",
+            "Fierce Healthcare",
+            "MobiHealthNews",
+            "Healthcare IT News"
+        ]
+    },
+    "reporting": {
+        "save_html": true,
+        "save_json": true,
+        "email_delivery": true,
+        "telegram_notifications": true,
+        "log_level": "INFO"
+    }
+}

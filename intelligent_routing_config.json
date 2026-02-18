@@ -1,0 +1,141 @@
+{
+  "business_routing_rules": {
+    "tier_1_local": {
+      "models": [
+        "ollama/hermes3:latest"
+      ],
+      "cost_tier": "FREE",
+      "allocation": "40%",
+      "tasks": [
+        "heartbeat_checks",
+        "system_status",
+        "simple_queries",
+        "file_operations",
+        "basic_status_updates"
+      ]
+    },
+    "tier_2_budget": {
+      "models": [
+        "groq/openai/gpt-oss-120b"
+      ],
+      "cost_tier": "BUDGET",
+      "allocation": "35%",
+      "tasks": [
+        "daily_briefs",
+        "order_processing",
+        "inventory_checks",
+        "routine_operations",
+        "basic_business_tasks"
+      ]
+    },
+    "tier_3_kimi_operational": {
+      "models": [
+        "moonshot/kimi-k2-turbo-preview"
+      ],
+      "cost_tier": "OPERATIONAL",
+      "allocation": "20%",
+      "tasks": [
+        "operational_analysis",
+        "daily_business_analysis",
+        "market_monitoring",
+        "routine_reporting",
+        "operational_decisions"
+      ]
+    },
+    "tier_4_kimi_upgrade": {
+      "models": [
+        "moonshot/kimi-k2.5"
+      ],
+      "cost_tier": "UPGRADE",
+      "allocation": "4%",
+      "tasks": [
+        "strategic_analysis",
+        "market_research",
+        "competitive_intelligence",
+        "business_strategy",
+        "quality_analysis"
+      ]
+    },
+    "tier_5_claude_executive": {
+      "models": [
+        "anthropic/claude-3-sonnet-20240229"
+      ],
+      "cost_tier": "STRATEGIC",
+      "allocation": "1%",
+      "tasks": [
+        "executive_decisions",
+        "complex_analysis",
+        "investor_relations",
+        "regulatory_strategy",
+        "funding_decisions"
+      ]
+    }
+  },
+  "routing_logic": {
+    "task_classification": {
+      "simple_indicators": [
+        "status",
+        "check",
+        "get",
+        "list"
+      ],
+      "operational_indicators": [
+        "process",
+        "update",
+        "analyze",
+        "monitor"
+      ],
+      "strategic_indicators": [
+        "strategy",
+        "research",
+        "competitive",
+        "market"
+      ],
+      "executive_indicators": [
+        "funding",
+        "investor",
+        "regulatory",
+        "executive"
+      ]
+    },
+    "cost_optimization": {
+      "prefer_cheap": true,
+      "budget_thresholds": {
+        "warning": 4.0,
+        "critical": 4.75,
+        "emergency": 4.9
+      },
+      "auto_fallback": true
+    },
+    "quality_assurance": {
+      "minimum_confidence": 0.7,
+      "escalation_chain": [
+        "tier_1_local",
+        "tier_2_budget",
+        "tier_3_kimi_operational",
+        "tier_4_kimi_upgrade",
+        "tier_5_claude_executive"
+      ]
+    }
+  },
+  "business_specific_rules": {
+    "bodypulse_operations": {
+      "daily_brief": "tier_3_kimi_operational",
+      "market_analysis": "tier_4_kimi_upgrade",
+      "regulatory_tracking": "tier_5_claude_executive",
+      "investor_relations": "tier_5_claude_executive"
+    },
+    "cedarridge_farm_operations": {
+      "daily_report": "tier_3_kimi_operational",
+      "livestock_tracking": "tier_2_budget",
+      "crop_analysis": "tier_3_kimi_operational",
+      "csa_management": "tier_2_budget"
+    },
+    "cedarridge_sourdough_operations": {
+      "order_tracking": "tier_2_budget",
+      "inventory_management": "tier_2_budget",
+      "social_media": "tier_3_kimi_operational",
+      "customer_analysis": "tier_4_kimi_upgrade"
+    }
+  }
+}

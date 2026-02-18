@@ -1,0 +1,11 @@
+{
+  "id": "validation_phrase_primary",
+  "content": "HelloEric-Botisgood",
+  "importance": "CRITICAL",
+  "timestamp": "2026-02-16T12:29:46.808243",
+  "checksum": "592abf750d51aad86a623d332cb9bc5a90108b695b930bd620833b59f7fccb3f",
+  "metadata": {
+    "type": "validation",
+    "system": "bulletproof"
+  }
+}

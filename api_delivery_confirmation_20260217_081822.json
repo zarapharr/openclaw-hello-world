@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-02-17T08:18:22.354744",
+  "message_id": "<0100019c6bf7682c-a01ce218-9dae-49cd-aa5d-15e1542fb204-000000@email.amazonses.com>",
+  "sender": "eric-newsletter@agentmail.to",
+  "recipient": "wirelesseric1@gmail.com",
+  "subject": "THE DAILY CIRCUIT - February 17, 2026",
+  "method": "AgentMail API Bypass",
+  "status": "delivered",
+  "delivery_method": "API (SMTP blocked)"
+}

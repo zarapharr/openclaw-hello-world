@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-02-15T11:10:59.545235",
+  "message_id": "<0100019c6248b937-e1a52035-08fd-4d22-87e7-ec86588e50b6-000000@email.amazonses.com>",
+  "sender": "eric-newsletter@agentmail.to",
+  "recipient": "wirelesseric1@gmail.com",
+  "subject": "THE DAILY CIRCUIT - February 15, 2026 - Business Intelligence Brief",
+  "content_version": "Complete-8-Sections-Locked-Format",
+  "format": "Daily Circuit Locked Standard",
+  "test_id": "CIRCUIT-20260215-111059",
+  "status": "delivered",
+  "sections_included": [
+    "Weather",
+    "Health Tech",
+    "AI Developments",
+    "Market Reality Checks",
+    "Today's Tasks",
+    "Daily News Roundup",
+    "Verified Sources",
+    "Circuit Breakers"
+  ]
+}

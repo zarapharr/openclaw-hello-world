@@ -1,0 +1,87 @@
+{
+  "timestamp": "2026-02-15T22:24:51.261727",
+  "skills_installed": {
+    "telegram": {
+      "description": "No description",
+      "has_scripts": false,
+      "has_config": false
+    },
+    "CedarRidgeFarm": {
+      "description": "Assistant for the homestead \"Cedar Ridge Farm and Ranch\". Handles livestock tracking, crop schedules, equipment maintenance, and community\u2011supported agriculture (CSA) orders.",
+      "has_scripts": false,
+      "has_config": false
+    },
+    "agentmail": {
+      "description": "API-first email platform designed for AI agents. Create and manage dedicated email inboxes, send and receive emails programmatically, and handle email-based workflows with webhooks and real-time events. Use when you need to set up agent email identity, send emails from agents, handle incoming email workflows, or replace traditional email providers like Gmail with agent-friendly infrastructure.",
+      "has_scripts": false,
+      "has_config": false
+    },
+    "CedarRidgeSourdough": {
+      "description": "Assistant for the artisan cottage bakery \"Cedar Ridge Sourdough\". Handles daily order tracking, inventory alerts, social\u2011media posting schedules, and basic customer FAQs.",
+      "has_scripts": false,
+      "has_config": false
+    },
+    "BodyPulse": {
+      "description": "Primary business manager for BodyPulse health/medical technology company. Handles product development, regulatory compliance, customer management, investor relations, and healthcare market analysis.",
+      "has_scripts": false,
+      "has_config": false
+    },
+    "promptguard": {
+      "description": "Security layer for AI agents that detects and prevents prompt injection attacks, malicious inputs, and unsafe content. Provides real-time content scanning, threat detection, and safety validation. Use when processing user inputs, handling external data, or implementing security measures for AI interactions.",
+      "has_scripts": false,
+      "has_config": false
+    },
+    "google-workspace": {
+      "description": "Complete Google Workspace integration for Gmail, Calendar, and Drive operations. Read emails, manage calendar events, access Drive files, and perform workspace automation. Use when you need to interact with Google Workspace services, check emails, manage calendar, or access Google Drive files programmatically.",
+      "has_scripts": false,
+      "has_config": false
+    },
+    "openclaw-mem": {
+      "description": "\"Session-first memory curator for OpenClaw. Keeps RAM clean, recall precise, and durable knowledge safe.\"",
+      "has_scripts": false,
+      "has_config": false
+    },
+    "qmd": {
+      "description": "Fast local search engine for markdown files, notes, and documentation. Provides hybrid search combining keyword matching with semantic understanding. Use when you need to search through local markdown files, documentation, or note collections efficiently.",
+      "has_scripts": false,
+      "has_config": false
+    },
+    "supermemory": {
+      "description": "Advanced memory management and knowledge base system for AI agents. Provides persistent memory storage, semantic search, knowledge graph construction, and intelligent information retrieval. Use when you need to maintain long-term memory, build knowledge bases, or create searchable information repositories.",
+      "has_scripts": false,
+      "has_config": false
+    },
+    "elite-longterm-memory": {
+      "description": "\"Ultimate AI agent memory system for Cursor, Claude, ChatGPT & Copilot. WAL protocol + vector search + git-notes + cloud backup. Never lose context again. Vibe-coding ready.\"",
+      "has_scripts": false,
+      "has_config": false
+    },
+    "agent-browser": {
+      "description": "A fast Rust-based headless browser automation CLI for web scraping, testing, and automation tasks. Use when you need to interact with web pages programmatically, extract data, or automate browser workflows.",
+      "has_scripts": false,
+      "has_config": false
+    }
+  },
+  "tools_status": {
+    "email_delivery": "\u2705 EXISTS",
+    "email_monitoring": "\u2705 EXISTS",
+    "mission_control": "\u2705 EXISTS",
+    "memory_system": "\u2705 EXISTS",
+    "dns_manager": "\u2705 EXISTS"
+  },
+  "api_keys_status": {
+    "AGENTMAIL_API_KEY": "\ud83d\udd11 CONFIGURED",
+    "ELEVENLABS_API_KEY": "\ud83d\udd11 CONFIGURED"
+  },
+  "operational_systems": {
+    "telegram_bot": "\u274c INVALID_TOKEN",
+    "agentmail": "\u2705 MODULE_AVAILABLE",
+    "email_delivery": "\u274c ERROR: No module named 'dns'"
+  },
+  "missing_components": [],
+  "recommendations": [
+    "Create new Telegram bot via @BotFather",
+    "Fix email delivery system imports/dependencies",
+    "Consider adding Slack integration skill"
+  ]
+}

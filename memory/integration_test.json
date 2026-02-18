@@ -1,0 +1,13 @@
+{
+  "key": "integration_test",
+  "value": {
+    "test": "data",
+    "timestamp": "2026-02-15T10:54:02.966444"
+  },
+  "importance_level": "HIGH",
+  "timestamp": "2026-02-15T10:54:02.966456",
+  "checksum": "f23735081ce8919433f45a68773e4cddf339492e1e843e98e1c274590b2c62b7",
+  "version": 1,
+  "access_count": 0,
+  "last_accessed": "2026-02-15T10:54:02.966545"
+}

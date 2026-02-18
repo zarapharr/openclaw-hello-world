@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Control - Office Floor Plan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: auto;
+        }
+
+        .office-container {
+            max-width: 1400px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .office-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .office-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .status-indicator.online { background: #2ecc71; }
+        .status-indicator.warning { background: #f39c12; }
+        .status-indicator.error { background: #e74c3c; }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .office-floor {
+            display: grid;
+            grid-template-columns: 1fr 3fr 1fr;
+            gap: 20px;
+            padding: 30px;
+            min-height: 800px;
+        }
+
+        .department-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid #e9ecef;
+        }
+
+        .department-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            color: white;
+        }
+
+        .development { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .operations { background: linear-gradient(135deg, #e67e22, #d35400); }
+        .finance { background: linear-gradient(135deg, #27ae60, #229954); }
+        .marketing { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+
+        .workstation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .workspace {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border: 2px solid #ddd;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .workspace:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        .workspace.active {
+            border-color: #2ecc71;
+            box-shadow: 0 0 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .workspace.idle {
+            border-color: #95a5a6;
+            opacity: 0.7;
+        }
+
+        .workspace.break {
+            border-color: #f39c12;
+            background: linear-gradient(135deg, #fff, #fef9e7);
+        }
+
+        .employee-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin: 0 auto 10px;
+        }
+
+        .employee-name {
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .employee-role {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .status-badge.working { background: #2ecc71; }
+        .status-badge.idle { background: #95a5a6; }
+        .status-badge.break { background: #f39c12; }
+
+        .current-task {
+            background: #ecf0f1;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .productivity-bar {
+            margin-top: 10px;
+            background: #bdc3c7;
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .productivity-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .meeting-room {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .break-area {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .budget-dashboard {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .budget-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .budget-item:last-child {
+            border-bottom: none;
+        }
+
+        .alert-panel {
+            background: #fff5f5;
+            border: 1px solid #fed7d7;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .alert-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            color: #c53030;
+        }
+
+        .activity-feed {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .activity-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #ecf0f1;
+            font-size: 0.9em;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .timestamp {
+            color: #7f8c8d;
+            font-size: 0.8em;
+        }
+
+        @media (max-width: 1200px) {
+            .office-floor {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="office-container">
+        <div class="office-header">
+            <h1>🏢 Mission Control Office</h1>
+            <div class="status-bar">
+                <div class="status-item">
+                    <div class="status-indicator online"></div>
+                    <span>System Online</span>
+                </div>
+                <div class="status-item">
+                    <div class="status-indicator warning"></div>
+                    <span>Budget: 75% Used</span>
+                </div>
+                <div class="status-item">
+                    <div class="status-indicator online"></div>
+                    <span>12 Active Agents</span>
+                </div>
+                <div class="status-item">
+                    <span id="current-time"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="office-floor">
+            <!-- Development Department -->
+            <div class="department-section">
+                <div class="department-title development">💻 Development</div>
+                <div class="workstation-grid" id="development-grid">
+                    <!-- Development employees will be added here -->
+                </div>
+                
+                <div class="meeting-room">
+                    <h3>🚪 Dev Standup Room</h3>
+                    <p>Next meeting: 2:00 PM</p>
+                </div>
+            </div>
+
+            <!-- Operations Department -->
+            <div class="department-section">
+                <div class="department-title operations">⚙️ Operations</div>
+                <div class="workstation-grid" id="operations-grid">
+                    <!-- Operations employees will be added here -->
+                </div>
+                
+                <div class="break-area">
+                    <h3>☕ Break Room</h3>
+                    <p>Coffee fresh ☕ | Snacks available 🍪</p>
+                </div>
+            </div>
+
+            <!-- Finance & Marketing Departments -->
+            <div class="department-section">
+                <div class="department-title finance">💰 Finance</div>
+                <div class="workstation-grid" id="finance-grid">
+                    <!-- Finance employees will be added here -->
+                </div>
+                
+                <div class="department-title marketing" style="margin-top: 30px;">📈 Marketing</div>
+                <div class="workstation-grid" id="marketing-grid">
+                    <!-- Marketing employees will be added here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div style="padding: 0 30px 30px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="budget-dashboard">
+                    <h3>💰 Budget Dashboard</h3>
+                    <div class="budget-item">
+                        <span>Daily Budget</span>
+                        <span>$5.00 / $5.00</span>
+                    </div>
+                    <div class="budget-item">
+                        <span>Used Today</span>
+                        <span style="color: #e74c3c;">$3.75 (75%)</span>
+                    </div>
+                    <div class="budget-item">
+                        <span>Remaining</span>
+                        <span style="color: #27ae60;">$1.25</span>
+                    </div>
+                    <div class="budget-item">
+                        <span>API Calls</span>
+                        <span>47 / 60 max</span>
+                    </div>
+                </div>
+
+                <div class="activity-feed">
+                    <h3>📊 Live Activity Feed</h3>
+                    <div id="activity-feed">
+                        <!-- Activity items will be added here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert-panel" id="alert-panel">
+                <h4>🚨 System Alerts</h4>
+                <div id="alerts">
+                    <!-- Alerts will be added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Employee data
+        const employees = {
+            development: [
+                { name: "Alex Chen", role: "Frontend Dev", status: "working", task: "Building UI components", productivity: 85 },
+                { name: "Sarah Kim", role: "Backend Dev", status: "working", task: "API optimization", productivity: 92 },
+                { name: "Mike Johnson", role: "Full Stack", status: "break", task: "On coffee break", productivity: 78 },
+                { name: "Lisa Wang", role: "DevOps", status: "working", task: "CI/CD pipeline", productivity: 88 }
+            ],
+            operations: [
+                { name: "David Brown", role: "System Admin", status: "working", task: "Server maintenance", productivity: 90 },
+                { name: "Emma Davis", role: "Network Ops", status: "working", task: "Monitoring systems", productivity: 87 },
+                { name: "Tom Wilson", role: "Security", status: "idle", task: "Available for tasks", productivity: 65 },
+                { name: "Anna Lee", role: "Database Admin", status: "working", task: "Database tuning", productivity: 91 }
+            ],
+            finance: [
+                { name: "Robert Taylor", role: "Financial Analyst", status: "working", task: "Budget analysis", productivity: 83 },
+                { name: "Maria Garcia", role: "Accountant", status: "working", task: "Expense reporting", productivity: 89 }
+            ],
+            marketing: [
+                { name: "Jennifer Lopez", role: "Marketing Manager", status: "working", task: "Campaign planning", productivity: 86 },
+                { name: "Kevin Smith", role: "Content Creator", status: "break", task: "Creative break", productivity: 75 },
+                { name: "Rachel Green", role: "Social Media", status: "working", task: "Engagement analysis", productivity: 81 }
+            ]
+        };
+
+        // Activity log
+        const activities = [
+            { time: "2:30 PM", description: "Alex completed UI component for dashboard" },
+            { time: "2:25 PM", description: "Sarah optimized database queries - 40% improvement" },
+            { time: "2:20 PM", description: "David finished server maintenance check" },
+            { time: "2:15 PM", description: "Budget alert: 75% of daily limit used" },
+            { time: "2:10 PM", description: "Jennifer started new marketing campaign" },
+            { time: "2:05 PM", description: "System health check completed - all green" }
+        ];
+
+        // Alerts
+        const alerts = [
+            { type: "warning", message: "Budget usage at 75% - consider reducing API calls" },
+            { type: "info", message: "New agent deployment scheduled for 3:00 PM" }
+        ];
+
+        function createEmployeeCard(employee) {
+            const initials = employee.name.split(' ').map(n => n[0]).join('');
+            const statusClass = employee.status === 'working' ? 'active' : 
+                               employee.status === 'break' ? 'break' : 'idle';
+            
+            return `
+                <div class="workspace ${statusClass}">
+                    <div class="status-badge ${employee.status}"></div>
+                    <div class="employee-avatar">${initials}</div>
+                    <div class="employee-name">${employee.name}</div>
+                    <div class="employee-role">${employee.role}</div>
+                    <div class="current-task">${employee.task}</div>
+                    <div class="productivity-bar">
+                        <div class="productivity-fill" style="width: ${employee.productivity}%; background: linear-gradient(90deg, #2ecc71, #27ae60);"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderEmployees() {
+            Object.keys(employees).forEach(dept => {
+                const grid = document.getElementById(`${dept}-grid`);
+                grid.innerHTML = employees[dept].map(emp => createEmployeeCard(emp)).join('');
+            });
+        }
+
+        function renderActivityFeed() {
+            const feed = document.getElementById('activity-feed');
+            feed.innerHTML = activities.map(activity => `
+                <div class="activity-item">
+                    <div>${activity.description}</div>
+                    <div class="timestamp">${activity.time}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderAlerts() {
+            const alertsContainer = document.getElementById('alerts');
+            alertsContainer.innerHTML = alerts.map(alert => `
+                <div class="alert-item">
+                    <span>${alert.type === 'warning' ? '⚠️' : 'ℹ️'}</span>
+                    <span>${alert.message}</span>
+                </div>
+            `).join('');
+        }
+
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            document.getElementById('current-time').textContent = timeString;
+        }
+
+        function simulateActivity() {
+            // Randomly update employee status
+            const allEmployees = Object.values(employees).flat();
+            const randomEmployee = allEmployees[Math.floor(Math.random() * allEmployees.length)];
+            
+            const statuses = ['working', 'idle', 'break'];
+            const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+            
+            if (randomEmployee.status !== randomStatus) {
+                randomEmployee.status = randomStatus;
+                
+                // Update task based on status
+                if (randomStatus === 'break') {
+                    randomEmployee.task = 'On coffee break';
+                } else if (randomStatus === 'idle') {
+                    randomEmployee.task = 'Available for tasks';
+                } else {
+                    const tasks = [
+                        'Processing data',
+                        'Writing code',
+                        'Analyzing metrics',
+                        'Reviewing documents',
+                        'Team collaboration'
+                    ];
+                    randomEmployee.task = tasks[Math.floor(Math.random() * tasks.length)];
+                }
+                
+                renderEmployees();
+            }
+        }
+
+        // Initialize
+        renderEmployees();
+        renderActivityFeed();
+        renderAlerts();
+        updateTime();
+
+        // Update time every second
+        setInterval(updateTime, 1000);
+        
+        // Simulate activity every 5 seconds
+        setInterval(simulateActivity, 5000);
+
+        // Add some dynamic behavior
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click handlers to workspaces
+            document.querySelectorAll('.workspace').forEach(workspace => {
+                workspace.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.05)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

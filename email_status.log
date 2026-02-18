@@ -1,0 +1,9 @@
+2026-02-15 22:25:21,391 - EmailMonitor - INFO - Started email delivery monitoring (interval: 30 minutes)
+2026-02-15 22:25:21,394 - EmailMonitor - INFO - Scheduled daily newsletter delivery at 08:00
+2026-02-15 22:25:21,395 - EmailMonitor - INFO - Scheduled test delivery every 24 hours
+2026-02-15 22:25:21,395 - DailyCircuitEmail - INFO - Starting newsletter delivery: THE DAILY CIRCUIT - Test Delivery 22:25
+2026-02-15 22:25:21,691 - DailyCircuitEmail - INFO - Sender DNS health: good
+2026-02-15 22:25:21,696 - DailyCircuitEmail - INFO - Target DNS health: excellent
+2026-02-15 22:25:21,696 - DailyCircuitEmail - INFO - Spam score: 1 (low)
+2026-02-15 22:25:21,925 - EmailMonitor - INFO - Health check passed - all systems operational
+2026-02-15 22:25:22,062 - DailyCircuitEmail - INFO - Attempt 1: Trying gmail-smtp-in.l.google.com:25

@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-02-15T10:11:36.567242",
+  "api_key_valid": true,
+  "issues_found": [
+    "Using shared domain (agentmail.to) - may have reputation issues"
+  ],
+  "recommendations": [
+    "Consider using custom domain for better deliverability"
+  ],
+  "test_results": {
+    "delivery_service": "Amazon SES",
+    "test_sent": true,
+    "test_message_id": "<0100019c62125fcf-92d36f13-bf5c-4f38-b5c1-626392dbbbb3-000000@email.amazonses.com>"
+  }
+}

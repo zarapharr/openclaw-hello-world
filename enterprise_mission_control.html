@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Mission Control - Enterprise Operations Center</title>
+    <style>
+        /* Professional Control Room Design System */
+        :root {
+            /* Professional Dark Color Palette */
+            --primary-dark: #0a0a0a;
+            --secondary-dark: #1a1a1a;
+            --tertiary-dark: #2a2a2a;
+            --accent-blue: #00d4ff;
+            --accent-green: #00ff88;
+            --accent-orange: #ff6b35;
+            --accent-red: #ff3366;
+            --accent-purple: #8b5cf6;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --text-muted: #707070;
+            --border-glow: rgba(0, 212, 255, 0.3);
+            --success-glow: rgba(0, 255, 136, 0.3);
+            --warning-glow: rgba(255, 107, 53, 0.3);
+            --error-glow: rgba(255, 51, 102, 0.3);
+            
+            /* Enhanced Shadows */
+            --shadow-deep: 0 20px 40px rgba(0, 0, 0, 0.7);
+            --shadow-glow: 0 0 30px var(--border-glow);
+            --shadow-success: 0 0 30px var(--success-glow);
+            --shadow-warning: 0 0 30px var(--warning-glow);
+            --shadow-error: 0 0 30px var(--error-glow);
+            
+            /* Typography */
+            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Monaco, monospace;
+            
+            /* Spacing */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            
+            /* Borders */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-full: 50%;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: var(--primary-dark);
+            color: var(--text-primary);
+            overflow: hidden;
+            height: 100vh;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 70%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+        }
+
+        /* Main Layout */
+        .control-room {
+            display: grid;
+            grid-template-rows: 80px 1fr 60px;
+            height: 100vh;
+            gap: 2px;
+            background: var(--primary-dark);
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, var(--secondary-dark) 0%, var(--tertiary-dark) 100%);
+            border-bottom: 2px solid var(--accent-blue);
+            box-shadow: var(--shadow-glow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 var(--space-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            animation: header-scan 4s infinite;
+        }
+
+        @keyframes header-scan {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            z-index: 1;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            background: var(--accent-blue);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2em;
+            box-shadow: var(--shadow-glow);
+            animation: logo-pulse 2s infinite;
+        }
+
+        @keyframes logo-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .system-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .status-indicators {
+            display: flex;
+            gap: var(--space-xl);
+            z-index: 1;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: var(--radius-full);
+            position: relative;
+        }
+
+        .status-dot::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border-radius: var(--radius-full);
+            background: inherit;
+            opacity: 0.3;
+            animation: status-pulse 2s infinite;
+        }
+
+        .status-dot.online { background: var(--accent-green); }
+        .status-dot.warning { background: var(--accent-orange); }
+        .status-dot.error { background: var(--accent-red); }
+
+        @keyframes status-pulse {
+            0% { transform: scale(0.8); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        /* Main Content Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr 350px;
+            gap: 2px;
+            padding: 2px;
+            overflow: hidden;
+        }
+
+        /* Control Panel */
+        .control-panel {
+            background: var(--secondary-dark);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+            overflow-y: auto;
+        }
+
+        .panel-section {
+            background: var(--tertiary-dark);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .panel-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .panel-section:hover::before {
+            transform: scaleX(1);
+        }
+
+        .section-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        /* Central Dashboard */
+        .central-dashboard {
+            background: var(--secondary-dark);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+            overflow: hidden;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-lg);
+            flex: 1;
+        }
+
+        .metric-card {
+            background: var(--tertiary-dark);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .metric-label {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-change {
+            font-size: 0.8em;
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius-sm);
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .metric-change.positive {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--accent-green);
+        }
+
+        .metric-change.negative {
+            background: rgba(255, 51, 102, 0.2);
+            color: var(--accent-red);
+        }
+
+        /* Charts */
+        .chart-container {
+            background: var(--tertiary-dark);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-canvas {
+            width: 100%;
+            height: 200px;
+            border-radius: var(--radius-md);
+            background: rgba(0, 212, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        /* Activity Monitor */
+        .activity-monitor {
+            background: var(--secondary-dark);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .activity-feed {
+            background: var(--tertiary-dark);
+            border-radius: var(--radius-lg);
+            padding: var(--space-md);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            height: 300px;
+            overflow-y: auto;
+            font-family: var(--font-mono);
+            font-size: 0.8em;
+        }
+
+        .activity-item {
+            padding: var(--space-sm);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            transition: all 0.2s ease;
+        }
+
+        .activity-item:hover {
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: var(--radius-sm);
+        }
+
+        .activity-time {
+            color: var(--accent-blue);
+            font-weight: 500;
+            min-width: 60px;
+        }
+
+        .activity-text {
+            color: var(--text-secondary);
+            flex: 1;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--secondary-dark);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 var(--space-xl);
+            font-family: var(--font-mono);
+            font-size: 0.8em;
+            color: var(--text-secondary);
+        }
+
+        /* Neural Network Visualization */
+        .neural-network {
+            position: relative;
+            height: 150px;
+            background: var(--tertiary-dark);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-top: var(--space-md);
+        }
+
+        .neural-node {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: var(--radius-full);
+            background: var(--accent-blue);
+            animation: neural-pulse 2s infinite;
+        }
+
+        .neural-connection {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+            animation: data-flow 3s infinite;
+        }
+
+        @keyframes neural-pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        @keyframes data-flow {
+            0% { opacity: 0; transform: translateX(-100%); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: translateX(100%); }
+        }
+
+        /* Progress Bars */
+        .progress-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            margin: var(--space-xs) 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: var(--radius-sm);
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: progress-shine 2s infinite;
+        }
+
+        @keyframes progress-shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-fill.high { background: var(--accent-green); }
+        .progress-fill.medium { background: var(--accent-orange); }
+        .progress-fill.low { background: var(--accent-red); }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--tertiary-dark);
+            border-radius: var(--radius-sm);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-blue);
+            border-radius: var(--radius-sm);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-green);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1400px) {
+            .main-grid {
+                grid-template-columns: 250px 1fr 300px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr auto;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation for new data */
+        .data-update {
+            animation: data-update 0.5s ease;
+        }
+
+        @keyframes data-update {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Connection status */
+        .connection-status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 8px 16px;
+            border-radius: var(--radius-lg);
+            font-size: 0.8em;
+            font-family: var(--font-mono);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .connection-status.connected {
+            background: rgba(0, 255, 136, 0.2);
+            border: 1px solid var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .connection-status.disconnected {
+            background: rgba(255, 51, 102, 0.2);
+            border: 1px solid var(--accent-red);
+            color: var(--accent-red);
+        }
+
+        .connection-status.connecting {
+            background: rgba(255, 107, 53, 0.2);
+            border: 1px solid var(--accent-orange);
+            color: var(--accent-orange);
+        }
+    </style>
+</head>
+<body>
+    <div class="control-room">
+        <!-- Connection Status -->
+        <div id="connection-status" class="connection-status connecting">
+            <span id="connection-text">Connecting...</span>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo">MC</div>
+                <div class="system-title">MISSION CONTROL</div>
+            </div>
+            <div class="status-indicators">
+                <div class="status-item">
+                    <div class="status-dot online"></div>
+                    <span>SYSTEMS ONLINE</span>
+                </div>
+                <div class="status-item">
+                    <div class="status-dot warning"></div>
+                    <span id="budget-status">BUDGET: 75%</span>
+                </div>
+                <div class="status-item">
+                    <div class="status-dot online"></div>
+                    <span id="agents-status">12 AGENTS ACTIVE</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-grid">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="panel-section">
+                    <h3 class="section-title">🎯 Model Routing</h3>
+                    <div style="margin-bottom: var(--space-sm);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+                            <span style="color: var(--text-secondary); font-size: 0.9em;">GPT-4 Turbo</span>
+                            <span style="color: var(--accent-green); font-family: var(--font-mono); font-size: 0.9em;" id="gpt4-percentage">45%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill high" id="gpt4-progress" style="width: 45%;"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: var(--space-sm);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+                            <span style="color: var(--text-secondary); font-size: 0.9em;">Claude 3</span>
+                            <span style="color: var(--accent-orange); font-family: var(--font-mono); font-size: 0.9em;" id="claude-percentage">32%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill medium" id="claude-progress" style="width: 32%;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+                            <span style="color: var(--text-secondary); font-size: 0.9em;">Gemini Pro</span>
+                            <span style="color: var(--accent-blue); font-family: var(--font-mono); font-size: 0.9em;" id="gemini-percentage">23%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="gemini-progress" style="width: 23%; background: var(--accent-blue);"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3 class="section-title">💰 Budget Optimization</h3>
+                    <div class="metric-card" style="background: transparent; border: none; padding: 0;">
+                        <div class="metric-value" style="font-size: 1.8em;" id="budget-used">$3.75</div>
+                        <div class="metric-label">Used Today</div>
+                        <div class="metric-change negative" id="budget-remaining">-$1.25 remaining</div>
+                    </div>
+                    <div style="margin-top: var(--space-md);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-xs);">
+                            <span style="color: var(--text-secondary); font-size: 0.9em;">API Calls</span>
+                            <span style="color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.9em;" id="api-calls">47/60</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill medium" id="api-progress" style="width: 78%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3 class="section-title">🧠 Neural Network</h3>
+                    <div class="neural-network" id="neural-network"></div>
+                </div>
+            </div>
+
+            <!-- Central Dashboard -->
+            <div class="central-dashboard">
+                <div class="dashboard-grid">
+                    <div class="metric-card" onclick="highlightMetric(this)">
+                        <div class="metric-value" id="active-agents">12</div>
+                        <div class="metric-label">Active Agents</div>
+                        <div class="metric-change positive" id="agents-change">+2 this hour</div>
+                    </div>
+                    <div class="metric-card" onclick="highlightMetric(this)">
+                        <div class="metric-value" id="task-completion">94%</div>
+                        <div class="metric-label">Task Completion</div>
+                        <div class="metric-change positive" id="completion-change">+3% today</div>
+                    </div>
+                    <div class="metric-card" onclick="highlightMetric(this)">
+                        <div class="metric-value" id="response-time">1.2s</div>
+                        <div class="metric-label">Avg Response</div>
+                        <div class="metric-change positive" id="response-change">-0.3s faster</div>
+                    </div>
+                    <div class="metric-card" onclick="highlightMetric(this)">
+                        <div class="metric-value" id="system-load">68%</div>
+                        <div class="metric-label">System Load</div>
+                        <div class="metric-change negative" id="load-change">+5% peak</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3 class="section-title">📊 Performance Metrics</h3>
+                    <canvas id="performance-chart" class="chart-canvas"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3 class="section-title">🔄 BodyPulse Activity</h3>
+                    <canvas id="bodypulse-chart" class="chart-canvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Activity Monitor -->
+            <div class="activity-monitor">
+                <h3 class="section-title">🚨 Live Activity Feed</h3>
+                <div class="activity-feed" id="activity-feed">
+                    <!-- Activity items will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div id="system-status">System Status: OPERATIONAL</div>
+            <div id="current-time">--:--:--</div>
+            <div id="system-info">Version: 2.0.1 | Uptime: 24h 37m</div>
+        </footer>
+    </div>
+
+    <script src="professional_mission_control.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+{
+  "models": [
+    {
+      "id": "ollama/hermes3:latest",
+      "alias": "Local Hermes3",
+      "tier": "HEARTBEAT",
+      "input_cost_per_m": 0.0,
+      "output_cost_per_m": 0.0,
+      "capabilities": [
+        "text",
+        "basic_reasoning",
+        "status_checks"
+      ],
+      "context_window": 64000,
+      "speed": "instant"
+    },
+    {
+      "id": "groq/openai/gpt-oss-120b",
+      "alias": "Groq GPT-OSS",
+      "tier": "OPERATIONAL",
+      "input_cost_per_m": 0.15,
+      "output_cost_per_m": 0.75,
+      "capabilities": [
+        "text",
+        "code",
+        "reasoning",
+        "business_tasks"
+      ],
+      "context_window": 128000,
+      "speed": "fast"
+    },
+    {
+      "id": "anthropic/claude-3-sonnet-20240229",
+      "alias": "Claude Sonnet",
+      "tier": "STRATEGIC",
+      "input_cost_per_m": 3.0,
+      "output_cost_per_m": 15.0,
+      "capabilities": [
+        "text",
+        "code",
+        "reasoning",
+        "vision",
+        "analysis",
+        "strategy"
+      ],
+      "context_window": 200000,
+      "speed": "medium"
+    },
+    {
+      "id": "anthropic/claude-3-opus-20240229",
+      "alias": "Claude Opus",
+      "tier": "EXECUTIVE",
+      "input_cost_per_m": 15.0,
+      "output_cost_per_m": 75.0,
+      "capabilities": [
+        "text",
+        "code",
+        "reasoning",
+        "vision",
+        "complex_analysis",
+        "executive_decisions"
+      ],
+      "context_window": 200000,
+      "speed": "deliberate"
+    }
+  ],
+  "routing_rules": {
+    "heartbeat_checks": "ollama/hermes3:latest",
+    "email_status": "ollama/hermes3:latest",
+    "system_status": "ollama/hermes3:latest",
+    "morning_brief": "groq/openai/gpt-oss-120b",
+    "order_processing": "groq/openai/gpt-oss-120b",
+    "inventory_checks": "groq/openai/gpt-oss-120b",
+    "simple_queries": "groq/openai/gpt-oss-120b",
+    "business_strategy": "anthropic/claude-3-sonnet-20240229",
+    "market_analysis": "anthropic/claude-3-sonnet-20240229",
+    "competitive_research": "anthropic/claude-3-sonnet-20240229",
+    "investor_relations": "anthropic/claude-3-sonnet-20240229",
+    "code_review": "anthropic/claude-3-sonnet-20240229",
+    "strategic_planning": "anthropic/claude-3-opus-20240229",
+    "funding_decisions": "anthropic/claude-3-opus-20240229",
+    "complex_analysis": "anthropic/claude-3-opus-20240229",
+    "executive_briefing": "anthropic/claude-3-opus-20240229"
+  },
+  "budget_management": {
+    "daily_budget": 5.0,
+    "claude_allocation": 3.5,
+    "groq_allocation": 1.5,
+    "warning_threshold": 4.0,
+    "emergency_threshold": 4.75,
+    "auto_escalate": false,
+    "prefer_cheap": true
+  },
+  "context_optimization": {
+    "batch_related_tasks": true,
+    "max_context_utilization": 0.8,
+    "cache_frequent_responses": true,
+    "compress_old_context": true,
+    "summarize_long_conversations": true
+  }
+}

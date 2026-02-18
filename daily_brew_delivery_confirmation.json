@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "message_id": "daily_brew_format_20260215_105450",
+  "delivery_method": "webhook_backup",
+  "timestamp": "2026-02-15T10:54:50.569316",
+  "recipient": "wirelesseric1@gmail.com",
+  "subject": "THE DAILY CIRCUIT - Daily Brew Style Format - Mobile/Desktop Optimized",
+  "format_type": "daily_brew_style",
+  "spam_score": 6,
+  "content_length": 22408,
+  "mobile_optimized": true,
+  "responsive_design": true
+}

@@ -1,0 +1,85 @@
+{
+  "models": [
+    {
+      "id": "ollama/hermes3:latest",
+      "alias": "Hermes3 (Local)",
+      "tier": "SIMPLE",
+      "input_cost_per_m": 0.0,
+      "output_cost_per_m": 0.0,
+      "capabilities": [
+        "text",
+        "basic_reasoning"
+      ],
+      "context_window": 64000,
+      "speed": "fast"
+    },
+    {
+      "id": "groq/openai/gpt-oss-120b",
+      "alias": "GPT-OSS (Groq)",
+      "tier": "MODERATE",
+      "input_cost_per_m": 0.15,
+      "output_cost_per_m": 0.75,
+      "capabilities": [
+        "text",
+        "code",
+        "reasoning"
+      ],
+      "context_window": 128000,
+      "speed": "fast"
+    },
+    {
+      "id": "anthropic/claude-3-sonnet-20240229",
+      "alias": "Claude Sonnet",
+      "tier": "COMPLEX",
+      "input_cost_per_m": 3.0,
+      "output_cost_per_m": 15.0,
+      "capabilities": [
+        "text",
+        "code",
+        "reasoning",
+        "vision",
+        "analysis"
+      ],
+      "context_window": 200000,
+      "speed": "medium"
+    },
+    {
+      "id": "anthropic/claude-3-opus-20240229",
+      "alias": "Claude Opus",
+      "tier": "PREMIUM",
+      "input_cost_per_m": 15.0,
+      "output_cost_per_m": 75.0,
+      "capabilities": [
+        "text",
+        "code",
+        "reasoning",
+        "vision",
+        "complex_analysis"
+      ],
+      "context_window": 200000,
+      "speed": "slow"
+    }
+  ],
+  "routing_rules": {
+    "heartbeat_checks": "ollama/hermes3:latest",
+    "simple_queries": "groq/openai/gpt-oss-120b",
+    "business_analysis": "anthropic/claude-3-sonnet-20240229",
+    "complex_reasoning": "anthropic/claude-3-opus-20240229",
+    "code_generation": "anthropic/claude-3-sonnet-20240229",
+    "emergency_fallback": "ollama/hermes3:latest"
+  },
+  "budget_limits": {
+    "daily_spend": 5.0,
+    "warning_threshold": 4.0,
+    "critical_threshold": 4.75,
+    "max_claude_messages": 200,
+    "max_opus_messages": 50
+  },
+  "optimization_strategies": {
+    "batch_related_tasks": true,
+    "cache_frequent_responses": true,
+    "use_context_efficiently": true,
+    "monitor_token_usage": true,
+    "auto_fallback_on_budget": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "key": "test_key",
+  "value": "test_value",
+  "importance_level": "HIGH",
+  "timestamp": "2026-02-15T10:54:23.913650",
+  "checksum": "08b87cb23146d510538f54650ce209f150ab5fdabe5017a2d26bfa3081701e30",
+  "version": 1,
+  "access_count": 0,
+  "last_accessed": "2026-02-15T10:54:23.913733"
+}

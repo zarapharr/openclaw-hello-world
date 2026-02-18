@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-02-15T10:12:51.086894",
+  "recipient": "wirelesseric1@gmail.com",
+  "sender": "eric-newsletter@agentmail.to",
+  "delivery_service": "Amazon SES",
+  "status": "sent_successfully",
+  "recommendations": [
+    "Check Gmail Promotions tab (newsletter-style content)",
+    "Check Gmail Spam folder",
+    "Add eric-newsletter@agentmail.to to Gmail contacts",
+    "Create Gmail filter: Never send eric-newsletter@agentmail.to to spam",
+    "Wait 5-10 minutes for full delivery processing",
+    "Check if Gmail has any delivery delay notifications"
+  ],
+  "next_steps": "Check Gmail in 5-10 minutes"
+}

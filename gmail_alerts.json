@@ -1,0 +1,41 @@
+[
+  {
+    "email_id": "19c6392caecc28f0",
+    "subject": "No Subject",
+    "sender": "",
+    "urgency_level": "medium",
+    "alert_type": "routine",
+    "timestamp": "2026-02-15T17:11:29",
+    "criteria_matched": [
+      "system_error_pattern: (?i)(error|exception|failed|failure|critical)"
+    ],
+    "email_preview": "Hi zarapharr-9883, There was an error deploying mission-control to the production environment on ERic&#39;s projects. See deployment details You can also view latest deployments for branch master. If",
+    "action_taken": "pending"
+  },
+  {
+    "email_id": "19c638cc23ef6c23",
+    "subject": "No Subject",
+    "sender": "",
+    "urgency_level": "medium",
+    "alert_type": "routine",
+    "timestamp": "2026-02-15T17:04:55",
+    "criteria_matched": [
+      "system_error_pattern: (?i)(error|exception|failed|failure|critical)"
+    ],
+    "email_preview": "Hi zarapharr-9883, There was an error deploying mission-control to the production environment on ERic&#39;s projects. See deployment details You can also view latest deployments for branch master. If",
+    "action_taken": "pending"
+  },
+  {
+    "email_id": "19c62d01471120e5",
+    "subject": "No Subject",
+    "sender": "",
+    "urgency_level": "medium",
+    "alert_type": "routine",
+    "timestamp": "2026-02-15T13:38:49",
+    "criteria_matched": [
+      "body_pattern: (?i)(your account.*suspended|locked.*account)"
+    ],
+    "email_preview": "Account recovered successfully zarapharr@gmail.com Welcome back to your account If you suspect you were locked out of your account because of changes made by someone else, you should review &amp;",
+    "action_taken": "pending"
+  }
+]

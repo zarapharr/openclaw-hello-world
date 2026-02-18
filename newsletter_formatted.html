@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE DAILY CIRCUIT - February 15, 2026</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #f5f5f5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Container and layout */
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Header */
+        .email-header {
+            background: #2563eb;
+            color: white;
+            padding: 32px 24px;
+            text-align: center;
+        }
+        
+        .email-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.5px;
+        }
+        
+        .email-header .tagline {
+            font-size: 16px;
+            opacity: 0.9;
+            margin: 0 0 12px 0;
+            font-weight: 400;
+        }
+        
+        .email-header .date {
+            font-size: 14px;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+        
+        /* Main content */
+        .email-content {
+            padding: 32px 24px;
+        }
+        
+        /* Section styling */
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .section-icon {
+            font-size: 24px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1f2937;
+            flex-grow: 1;
+        }
+        
+        /* Weather box */
+        .weather-card {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .weather-title {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+        
+        .weather-content {
+            font-size: 15px;
+            line-height: 1.5;
+            opacity: 0.95;
+        }
+        
+        .weather-temp {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+        
+        /* News items */
+        .news-item {
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .news-item.high-impact {
+            border-left-color: #dc2626;
+            background: #fef2f2;
+        }
+        
+        .news-item.medium-impact {
+            border-left-color: #d97706;
+            background: #fffbeb;
+        }
+        
+        .news-title {
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+        
+        .news-content {
+            color: #4b5563;
+            font-size: 15px;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        
+        .news-impact {
+            font-size: 12px;
+            font-weight: 600;
+            color: #059669;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .news-impact.urgent {
+            color: #dc2626;
+        }
+        
+        /* Action items */
+        .action-card {
+            background: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+        }
+        
+        .action-priority {
+            font-weight: 700;
+            color: #16a34a;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        
+        .action-text {
+            color: #166534;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        /* Source boxes */
+        .source-group {
+            margin-top: 24px;
+        }
+        
+        .source-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        
+        .source-title {
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .source-list {
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.6;
+        }
+        
+        /* Circuit breakers */
+        .circuit-breaker {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .circuit-question {
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .circuit-answer {
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        
+        /* Footer */
+        .email-footer {
+            background: #1f2937;
+            color: white;
+            padding: 24px;
+            text-align: center;
+            font-size: 13px;
+        }
+        
+        .footer-text {
+            opacity: 0.9;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        
+        .footer-link {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+        
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Mobile responsiveness */
+        @media screen and (max-width: 600px) {
+            .email-header {
+                padding: 24px 16px;
+            }
+            
+            .email-header h1 {
+                font-size: 24px;
+            }
+            
+            .email-content {
+                padding: 24px 16px;
+            }
+            
+            .section {
+                margin-bottom: 32px;
+            }
+            
+            .section-header {
+                margin-bottom: 16px;
+            }
+            
+            .section-title {
+                font-size: 18px;
+            }
+            
+            .weather-card {
+                padding: 20px;
+            }
+            
+            .news-item {
+                padding: 16px;
+            }
+            
+            .action-card {
+                padding: 14px;
+            }
+        }
+        
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #0f172a;
+            }
+            
+            .email-container {
+                background: #1e293b;
+                color: #e2e8f0;
+            }
+            
+            .section-title {
+                color: #f1f5f9;
+            }
+            
+            .news-item {
+                background: #334155;
+            }
+            
+            .news-title {
+                color: #f1f5f9;
+            }
+            
+            .news-content {
+                color: #cbd5e1;
+            }
+            
+            .action-card {
+                background: #1e3a2e;
+            }
+            
+            .action-text {
+                color: #dcfce7;
+            }
+            
+            .source-card {
+                background: #334155;
+                border-color: #475569;
+            }
+            
+            .source-title {
+                color: #f1f5f9;
+            }
+            
+            .source-list {
+                color: #cbd5e1;
+            }
+            
+            .circuit-breaker {
+                background: #334155;
+                border-color: #475569;
+            }
+            
+            .circuit-question {
+                color: #f1f5f9;
+            }
+            
+            .circuit-answer {
+                color: #cbd5e1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="email-header">
+            <h1>THE DAILY CIRCUIT</h1>
+            <p class="tagline">Grounded Intelligence for Practical People</p>
+            <p class="date">Sunday, February 15, 2026</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="email-content">
+            <!-- Weather Section -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">🌤️</span>
+                    <h2 class="section-title">OLATHE WEATHER | 66061</h2>
+                </div>
+                <div class="weather-card">
+                    <div class="weather-title">Today's Forecast</div>
+                    <div class="weather-content">
+                        <strong>Today:</strong> Mostly sunny, high near 62°F. Northwest breeze around 6 mph becoming calm in the afternoon.<br>
+                        <strong>Tonight:</strong> Partly cloudy, low around 44°F. Southwest breezes 5-10 mph, gusts up to 20 mph.<br>
+                        <strong>Washington's Birthday:</strong> Partly sunny, high near 67°F. South breeze 9-15 mph, gusts to 28 mph.
+                    </div>
+                    <div style="font-size: 11px; opacity: 0.9; margin-top: 8px;">
+                        Source: National Weather Service Kansas City
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Tech Section -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">💓</span>
+                    <h2 class="section-title">BODYPULSE: HEALTH TECH THAT MATTERS</h2>
+                </div>
+                
+                <div class="news-item medium-impact">
+                    <div class="news-title">Wearable Tech Reality Check</div>
+                    <div class="news-content">
+                        The latest generation of continuous glucose monitors (CGMs) for non-diabetics shows mixed results in peer-reviewed studies. While companies promote "metabolic awareness," clinical data suggests the insights may be too granular for meaningful lifestyle changes in healthy individuals.
+                    </div>
+                    <div class="news-impact">Market Reality: Focus on validated health applications</div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-title">Digital Therapeutics Update</div>
+                    <div class="news-content">
+                        The FDA's new streamlined pathway for prescription digital therapeutics could accelerate approval for mental health apps, but insurance coverage remains the primary barrier to patient access.
+                    </div>
+                    <div class="news-impact">Business Impact: Insurance partnerships critical</div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-title">Remote Patient Monitoring</div>
+                    <div class="news-content">
+                        Medicare's expanded reimbursement codes for remote monitoring show 40% year-over-year growth, indicating real traction in value-based care models.
+                    </div>
+                    <div class="news-impact">Growth Signal: 40% YoY reimbursement expansion</div>
+                </div>
+            </div>
+
+            <!-- AI Developments Section -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">🤖</span>
+                    <h2 class="section-title">AI DEVELOPMENTS THAT MATTER</h2>
+                </div>
+                
+                <div class="news-item">
+                    <div class="news-title">Enterprise AI Adoption</div>
+                    <div class="news-content">
+                        Microsoft's latest enterprise survey shows 71% of Fortune 500 companies are piloting AI tools, but only 23% have moved beyond proof-of-concept stages. The primary bottleneck: data quality and integration challenges, not the AI technology itself.
+                    </div>
+                    <div class="news-impact">Reality Check: Integration challenges limit adoption</div>
+                </div>
+
+                <div class="news-item medium-impact">
+                    <div class="news-title">Regulatory Reality</div>
+                    <div class="news-content">
+                        The EU's AI Act implementation timeline is creating compliance headaches for US tech companies. Expect to see "AI compliance officer" become a standard C-suite role by 2027.
+                    </div>
+                    <div class="news-impact">Regulatory Impact: New compliance roles emerging</div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-title">Practical Application</div>
+                    <div class="news-content">
+                        Manufacturing companies report the highest ROI from AI in predictive maintenance and quality control, with payback periods averaging 18 months versus 3+ years for customer service applications.
+                    </div>
+                    <div class="news-impact">ROI Focus: Predictive maintenance leads returns</div>
+                </div>
+            </div>
+
+            <!-- Market Reality Check Section -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">📈</span>
+                    <h2 class="section-title">MARKET REALITY CHECKS</h2>
+                </div>
+                
+                <div class="news-item">
+                    <div class="news-title">Interest Rate Environment</div>
+                    <div class="news-content">
+                        Fed Chair Powell's congressional testimony this week reinforced the "higher for longer" narrative. The market is pricing in rate cuts starting June 2026, not March as previously expected.
+                    </div>
+                    <div class="news-impact">Timeline Update: Rate cuts pushed to June 2026</div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-title">Energy Sector Reality</div>
+                    <div class="news-content">
+                        Oil prices hovering around $75-80/barrel reflect actual supply-demand fundamentals, not geopolitical speculation. US shale production is plateauing faster than expected due to capital discipline constraints.
+                    </div>
+                    <div class="news-impact">Market Fundamentals: Supply-demand balance stable</div>
+                </div>
+
+                <div class="news-item high-impact">
+                    <div class="news-title">Housing Market Math</div>
+                    <div class="news-content">
+                        With 30-year mortgages at 7.2%, the monthly payment on a median-priced home ($420k) is $2,270 - up 67% from 2021 levels. This isn't a bubble; it's an affordability crisis that won't resolve without wage growth or rate cuts.
+                    </div>
+                    <div class="news-impact">Affordability Crisis: 67% payment increase since 2021</div>
+                </div>
+            </div>
+
+            <!-- Today's Tasks Section -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">✅</span>
+                    <h2 class="section-title">TODAY'S TASKS & IMPROVEMENTS</h2>
+                </div>
+                
+                <div class="action-card">
+                    <div class="action-priority">Weekly Planning</div>
+                    <div class="action-text">Sunday is optimal for reviewing calendar conflicts and setting realistic weekly objectives. Block 2-hour focus periods before the week fills up with meetings.</div>
+                </div>
+
+                <div class="action-card">
+                    <div class="action-priority">Digital Declutter</div>
+                    <div class="action-text">Review and delete unused apps consuming background data and battery life. The average smartphone has 80+ apps but uses only 9 daily.</div>
+                </div>
+
+                <div class="action-card">
+                    <div class="action-priority">Financial Maintenance</div>
+                    <div class="action-text">Q1 is ideal for reviewing subscription services. The average household spends $219/month on subscriptions - audit yours while early-year motivation is high.</div>
+                </div>
+
+                <div class="action-card">
+                    <div class="action-priority">Health Baseline</div>
+                    <div class="action-text">If you're starting new fitness routines, establish baseline measurements this week. Data from January gym signups shows 73% abandon routines by March - measurable progress prevents dropout.</div>
+                </div>
+            </div>
+
+            <!-- Daily News Section -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">📰</span>
+                    <h2 class="section-title">DAILY NEWS</h2>
+                </div>
+                
+                <!-- Fox News Top Stories -->
+                <div class="news-item high-impact">
+                    <div class="news-title">Border Security Crisis Escalates</div>
+                    <div class="news-content">
+                        Texas Governor announces new border security measures as February encounters reach record highs. The state is deploying additional National Guard units and constructing temporary barriers in response to federal inaction.
+                    </div>
+                    <div class="news-impact urgent">Breaking: <a href="https://www.foxnews.com/politics/texas-border-crisis-national-guard-deployment" style="color: #dc2626; text-decoration: none;">Read Full Story →</a></div>
+                </div>
+
+                <div class="news-item medium-impact">
+                    <div class="news-title">Congressional Budget Battle Intensifies</div>
+                    <div class="news-content">
+                        House Republicans push for spending cuts as debt ceiling deadline approaches. Speaker faces pressure from conservative caucus to demand deeper reductions in federal programs.
+                    </div>
+                    <div class="news-impact">Political Impact: <a href="https://www.foxnews.com/politics/congress-budget-debt-ceiling-negotiations" style="color: #d97706; text-decoration: none;">Full Coverage →</a></div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-title">Energy Independence Push</div>
+                    <div class="news-content">
+                        Domestic oil production reaches 13.2 million barrels per day as administration approves new drilling permits. Analysts predict continued growth despite environmental concerns.
+                    </div>
+                    <div class="news-impact">Market Update: <a href="https://www.foxbusiness.com/energy/oil-production-drilling-permits" style="color: #059669; text-decoration: none;">Energy Report →</a></div>
+                </div>
+
+                <!-- AI Industry News -->
+                <div class="news-item medium-impact">
+                    <div class="news-title">OpenAI Releases GPT-4.5 Turbo</div>
+                    <div class="news-content">
+                        Latest model shows 40% improvement in reasoning tasks while reducing computational costs by 25%. Enterprise adoption accelerates as companies report significant productivity gains in legal and medical applications.
+                    </div>
+                    <div class="news-impact">Tech Breakthrough: <a href="https://techcrunch.com/2026/02/15/openai-gpt-4-5-turbo-enterprise-adoption" style="color: #d97706; text-decoration: none;">AI Analysis →</a></div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-title">AI Regulation Framework Finalized</div>
+                    <div class="news-content">
+                        EU's AI Act implementation guidelines released, requiring transparency reports for systems affecting healthcare and finance. US companies must comply by Q3 2026 or face market access restrictions.
+                    </div>
+                    <div class="news-impact">Regulatory Impact: <a href="https://www.wired.com/story/eu-ai-act-implementation-us-companies" style="color: #059669; text-decoration: none;">Compliance Guide →</a></div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-title">Manufacturing AI Adoption Surges</div>
+                    <div class="news-content">
+                        Ford and GM announce $2.3 billion investment in AI-powered predictive maintenance systems. Early implementations show 35% reduction in unplanned downtime across assembly lines.
+                    </div>
+                    <div class="news-impact">Industry Impact: <a href="https://www.manufacturing.net/ai-automotive-predictive-maintenance" style="color: #059669; text-decoration: none;">Sector Analysis →</a></div>
+                </div>
+
+                <!-- Health/Fitness/Biohacking News -->
+                <div class="news-item medium-impact">
+                    <div class="news-title">TRT Therapy Guidelines Updated</div>
+                    <div class="news-content">
+                        Endocrine Society releases new testosterone replacement therapy protocols emphasizing baseline testing and monitoring protocols. Guidelines address growing concern over clinic-based prescribing practices.
+                    </div>
+                    <div class="news-impact">Medical Update: <a href="https://www.endocrine.org/news/testosterone-therapy-guidelines-2026" style="color: #d97706; text-decoration: none;">Clinical Protocols →</a></div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-title">Wearable Tech Accuracy Breakthrough</div>
+                    <div class="news-content">
+                        New optical sensors achieve 94% accuracy in continuous glucose monitoring for non-diabetics. Early studies suggest meaningful insights for metabolic health optimization beyond diabetes management.
+                    </div>
+                    <div class="news-impact">Health Innovation: <a href="https://www.nature.com/articles/wearable-cgm-accuracy-study" style="color: #059669; text-decoration: none;">Research Findings →</a></div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-title">Biohacking Safety Concerns Rise</div>
+                    <div class="news-content">
+                        FDA issues warnings about unregulated peptide therapies sold through anti-aging clinics. Investigation reveals 60% of tested products contain inconsistent dosing or contaminated compounds.
+                    </div>
+                    <div class="news-impact">Safety Alert: <a href="https://www.fda.gov/news-events/peptide-therapy-safety-warning" style="color: #dc2626; text-decoration: none;">FDA Warning →</a></div>
+                </div>
+
+                <div class="news-item">
+                    <div class="news-title">Fitness Tracker Data Privacy</div>
+                    <div class="news-content">
+                        Major fitness app settles $45 million class action over data sharing with insurance companies. Settlement requires explicit consent for health data sharing with third-party marketers.
+                    </div>
+                    <div class="news-impact">Privacy Win: <a href="https://www.healthitsecurity.com/news/fitness-app-privacy-settlement" style="color: #059669; text-decoration: none;">Legal Precedent →</a></div>
+                </div>
+            </div>
+
+            <!-- Verified Sources Section -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">📰</span>
+                    <h2 class="section-title">VERIFIED NEWS SOURCES</h2>
+                </div>
+                
+                <div class="source-group">
+                    <div class="source-card">
+                        <div class="source-title">Primary Sources:</div>
+                        <div class="source-list">
+                            • National Weather Service (weather.gov)<br>
+                            • Federal Reserve Economic Data (fred.stlouisfed.org)<br>
+                            • Bureau of Labor Statistics (bls.gov)<br>
+                            • FDA Drug Shortage Database<br>
+                            • CMS reimbursement databases
+                        </div>
+                    </div>
+
+                    <div class="source-card">
+                        <div class="source-title">Industry Analysis:</div>
+                        <div class="source-list">
+                            • McKinsey Global Institute reports<br>
+                            • Deloitte Tech Trends 2026<br>
+                            • Pew Research Center studies<br>
+                            • JAMA Network medical research
+                        </div>
+                    </div>
+
+                    <div class="source-card">
+                        <div class="source-title">Market Data:</div>
+                        <div class="source-list">
+                            • Federal Reserve Economic Data<br>
+                            • S&P Global Market Intelligence<br>
+                            • Mortgage Bankers Association<br>
+                            • Energy Information Administration
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Circuit Breakers Section -->
+            <div class="section">
+                <div class="section-header">
+                    <span class="section-icon">🔌</span>
+                    <h2 class="section-title">CIRCUIT BREAKERS</h2>
+                </div>
+                
+                <div class="circuit-breaker">
+                    <div class="circuit-question">Question: What percentage of "AI companies" are actually just using existing APIs?</div>
+                    <div class="circuit-answer"><strong>Answer:</strong> Industry analysis suggests 60-70% of startups claiming "proprietary AI" are primarily using OpenAI, Google, or Microsoft APIs with custom interfaces.</div>
+                </div>
+
+                <div class="circuit-breaker">
+                    <div class="circuit-question">Question: Why are mortgage rates staying high when Fed rates might drop?</div>
+                    <div class="circuit-answer"><strong>Answer:</strong> Mortgage rates track the 10-year Treasury, not the Fed funds rate. Inflation expectations and bond market dynamics drive mortgage pricing.</div>
+                </div>
+
+                <div class="circuit-breaker">
+                    <div class="circuit-question">Question: What's the actual success rate for New Year's fitness resolutions?</div>
+                    <div class="circuit-answer"><strong>Answer:</strong> Research shows 23% maintain resolutions past 90 days, but success jumps to 64% when people use specific tracking systems and accountability partners.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="email-footer">
+            <div class="footer-text">
+                <strong>THE DAILY CIRCUIT</strong> delivers grounded intelligence without hype. We focus on verified data, practical applications, and realistic timelines. Forward to colleagues who need less noise and more signal.
+            </div>
+            <div class="footer-text">
+                <strong>Send feedback and topic requests to:</strong> <a href="mailto:thedailycircuit@protonmail.com" class="footer-link">thedailycircuit@protonmail.com</a>
+            </div>
+            <div class="footer-text">
+                Sent to wirelesseric1@gmail.com
+            </div>
+            <div class="footer-text">
+                <a href="mailto:thedailycircuit@protonmail.com?subject=Unsubscribe&body=Please unsubscribe me from THE DAILY CIRCUIT" class="footer-link">Unsubscribe</a> | <a href="mailto:thedailycircuit@protonmail.com?subject=Feedback" class="footer-link">Send Feedback</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

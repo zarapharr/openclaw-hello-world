@@ -1,0 +1,62 @@
+{
+  "statistics": {
+    "total_sent": 0,
+    "successful_deliveries": 0,
+    "failed_deliveries": 0,
+    "retry_attempts": 0,
+    "last_delivery_time": null,
+    "error_log": []
+  },
+  "sender_dns": {
+    "domain": "agentmail.to",
+    "mx_records": [
+      [
+        10,
+        "inbound-smtp.us-east-1.amazonaws.com"
+      ]
+    ],
+    "spf_record": null,
+    "dkim_record": null,
+    "dmarc_record": null,
+    "a_record": [
+      "216.150.1.1"
+    ],
+    "dns_health": "good"
+  },
+  "target_dns": {
+    "domain": "gmail.com",
+    "mx_records": [
+      [
+        5,
+        "gmail-smtp-in.l.google.com"
+      ],
+      [
+        10,
+        "alt1.gmail-smtp-in.l.google.com"
+      ],
+      [
+        20,
+        "alt2.gmail-smtp-in.l.google.com"
+      ],
+      [
+        30,
+        "alt3.gmail-smtp-in.l.google.com"
+      ],
+      [
+        40,
+        "alt4.gmail-smtp-in.l.google.com"
+      ]
+    ],
+    "spf_record": "v=spf1 redirect=_spf.google.com",
+    "dkim_record": null,
+    "dmarc_record": null,
+    "a_record": [
+      "142.251.186.17",
+      "142.251.186.18",
+      "142.251.186.19",
+      "142.251.186.83"
+    ],
+    "dns_health": "excellent"
+  },
+  "timestamp": "2026-02-17 07:14:57.883051"
+}

@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-02-15T11:16:07.636368",
+  "message_id": "<0100019c624d6b79-41a2e94c-ce38-491e-94a6-3ccb2885c46b-000000@email.amazonses.com>",
+  "sender": "eric-newsletter@agentmail.to",
+  "recipient": "wirelesseric1@gmail.com",
+  "subject": "THE DAILY CIRCUIT - Test - February 15, 2026",
+  "content_version": "Complete-8-Sections-Locked-Format",
+  "format": "Daily Circuit Locked Standard",
+  "test_id": "CIRCUIT-20260215-111607",
+  "status": "delivered",
+  "sections_included": [
+    "Weather",
+    "Health Tech",
+    "AI Developments",
+    "Market Reality Checks",
+    "Today's Tasks",
+    "Daily News Roundup",
+    "Verified Sources",
+    "Circuit Breakers"
+  ]
+}
